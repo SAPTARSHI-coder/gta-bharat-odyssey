@@ -70,7 +70,7 @@ export function MumbaiScene() {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col justify-between py-24 px-6 md:px-12 select-none overflow-hidden">
+    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between pt-16 sm:pt-20 pb-4 sm:pb-6 px-4 sm:px-8 md:px-12 select-none overflow-hidden">
       <Lanterns />
 
       {/* Center Cinematic City Title ONLY - Zero Visual Obstruction */}
@@ -90,7 +90,7 @@ export function MumbaiScene() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.4 }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="font-cinematic text-7xl sm:text-9xl md:text-[11rem] leading-none select-none"
+          className="font-cinematic text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-none select-none"
           style={{
             background: 'linear-gradient(135deg, #ff9933 0%, #ffffff 50%, #138808 100%)',
             WebkitBackgroundClip: 'text',
@@ -109,38 +109,40 @@ export function MumbaiScene() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: false, amount: 0.3 }}
         transition={{ duration: 0.7, delay: 0.3 }}
-        className="absolute top-24 sm:top-28 right-4 sm:right-10 md:right-16 max-w-xs sm:max-w-sm z-30 pointer-events-none"
+        className="absolute top-20 sm:top-24 right-4 sm:right-8 md:right-12 max-w-xs z-30 pointer-events-none"
       >
-        <div className="bg-neutral-950/85 backdrop-blur-xl border-l-4 border-amber-400 border-y border-r border-white/15 rounded-r-xl p-4 sm:p-5 shadow-[0_15px_40px_rgba(0,0,0,0.9),0_0_20px_rgba(255,153,51,0.15)]">
-          <div className="flex items-center gap-2 mb-2">
+        <div className="bg-neutral-950/85 backdrop-blur-xl border-l-4 border-amber-400 border-y border-r border-white/15 rounded-r-xl p-3.5 sm:p-4 shadow-[0_15px_40px_rgba(0,0,0,0.9),0_0_20px_rgba(255,153,51,0.15)]">
+          <div className="flex items-center gap-2 mb-1.5">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
             <span className="font-game text-[10px] tracking-widest text-amber-400 font-bold uppercase">
               TACTICAL INTEL // COLABA PIER
             </span>
           </div>
 
-          <p className="font-game text-xs sm:text-sm text-white font-medium leading-relaxed mb-2.5 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+          <p className="font-game text-[11px] sm:text-xs text-white font-medium leading-relaxed mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
             "Touchdown on Colaba Pier. Arabian Sea air hitting your lungs like a shot of cheap tequila. Behind you: the Taj Mahal Palace glowing in pure gold. In front of you: twenty-one million hustlers and zero traffic laws. Del Perro Beach was preschool. This is the big leagues."
           </p>
 
-          <p className="font-game text-[11px] text-amber-200/90 leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,1)] border-t border-white/10 pt-2">
+          <p className="font-game text-[10px] sm:text-[11px] text-amber-200/90 leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,1)] border-t border-white/10 pt-1.5">
             LSPD lost your signal eight thousand miles back. But the local syndicates already clocked your drop. Hotwire a ride before someone hotwires you.
           </p>
         </div>
       </motion.div>
 
       {/* Bottom Action Controls */}
-      <div className="relative z-30 flex flex-col items-center gap-2 mt-auto">
+      <div className="relative z-30 flex flex-col items-center gap-1.5 mt-auto">
         <motion.button
           onClick={scrollToDelhi}
-          className="game-btn-orange px-10 py-4 text-base md:text-lg flex items-center gap-3 cursor-pointer shadow-[0_0_35px_rgba(255,107,53,0.7)]"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          className="game-btn-orange px-6 py-2.5 sm:px-10 sm:py-3.5 text-sm sm:text-base flex items-center gap-2.5 cursor-pointer shadow-[0_0_35px_rgba(255,107,53,0.7)]"
         >
           <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-xs border border-white/30 font-bold">
             ENTER / SPACE
           </span>
           <span className="font-bold tracking-wider">JACK A RIDE → DRIVE NORTH TO NEW DELHI [SCROLL DOWN] →</span>
         </motion.button>
-        <div className="font-game text-[11px] text-white/40 tracking-widest">
+        <div className="font-game text-[10px] sm:text-[11px] text-white/40 tracking-widest">
           HIGHWAY 48 NORTH // NEXT CHECKPOINT: KARTAVYA PATH, DELHI
         </div>
       </div>

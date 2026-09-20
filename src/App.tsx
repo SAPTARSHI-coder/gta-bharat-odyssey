@@ -214,7 +214,7 @@ export default function App() {
       {/* 6. Continuous Vertical Scrollytelling Sections */}
       <main className="relative z-10 w-full flex flex-col">
         {/* Section 01: Landing Cover */}
-        <section id="section-landing" className="relative w-full min-h-screen">
+        <section id="section-landing" className="relative w-full h-screen min-h-[100dvh] overflow-hidden">
           <Landing />
         </section>
 
@@ -224,37 +224,37 @@ export default function App() {
         </section>
 
         {/* Section 03: Los Santos Beach */}
-        <section id="section-los-santos" className="relative w-full min-h-screen">
+        <section id="section-los-santos" className="relative w-full h-screen min-h-[100dvh] overflow-hidden">
           <LosSantosScene />
         </section>
 
         {/* Section 04: The Cosmic Portal */}
-        <section id="section-portal" className="relative w-full min-h-screen">
+        <section id="section-portal" className="relative w-full h-screen min-h-[100dvh] overflow-hidden">
           <Portal />
         </section>
 
         {/* Section 05: Mumbai Gateway & Taj Palace */}
-        <section id="section-mumbai" className="relative w-full min-h-screen">
+        <section id="section-mumbai" className="relative w-full h-screen min-h-[100dvh] overflow-hidden">
           <MumbaiScene />
         </section>
 
         {/* Section 06: New Delhi India Gate */}
-        <section id="section-delhi" className="relative w-full min-h-screen">
+        <section id="section-delhi" className="relative w-full h-screen min-h-[100dvh] overflow-hidden">
           <DelhiScene />
         </section>
 
         {/* Section 07: Kolkata Victoria Memorial */}
-        <section id="section-kolkata" className="relative w-full min-h-screen">
+        <section id="section-kolkata" className="relative w-full h-screen min-h-[100dvh] overflow-hidden">
           <KolkataScene />
         </section>
 
         {/* Section 08: The 8th Wonder · Eternal Dream Meadow */}
-        <section id="section-dream-meadow" className="relative w-full min-h-screen">
+        <section id="section-dream-meadow" className="relative w-full h-screen min-h-[100dvh] overflow-hidden">
           <DreamMeadowScene />
         </section>
 
         {/* Section 09: Seven Wonders Global Wanted Board */}
-        <section id="section-wonders" className="relative w-full min-h-screen">
+        <section id="section-wonders" className="relative w-full h-screen min-h-[100dvh] overflow-hidden">
           <SevenWondersBoard />
         </section>
 

@@ -777,7 +777,7 @@ export function SevenWondersBoard() {
   }, 0);
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col justify-between select-none overflow-hidden bg-black text-white pt-20 pb-6 px-4 md:px-12">
+    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between select-none overflow-hidden bg-black text-white pt-16 sm:pt-20 pb-3 sm:pb-5 px-4 md:px-12">
       {/* FULL BLEED BACKGROUND: Cross-fading 16:9 4K Artwork */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <AnimatePresence mode="wait">
@@ -866,7 +866,7 @@ export function SevenWondersBoard() {
       </div>
 
       {/* CENTER STAGE: Left-Aligned GTA Dossier Briefing + Target Intel */}
-      <div className="relative z-20 my-auto py-4 max-w-xl">
+      <div className="relative z-20 my-auto py-1 sm:py-2 max-w-xl">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentWonder.id}
@@ -874,7 +874,7 @@ export function SevenWondersBoard() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 15 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="bg-neutral-950/90 backdrop-blur-2xl p-5 sm:p-6 rounded-2xl border border-white/20 shadow-[0_20px_60px_rgba(0,0,0,0.95)] space-y-3.5"
+            className="bg-neutral-950/90 backdrop-blur-2xl p-3.5 sm:p-4 md:p-5 rounded-2xl border border-white/20 shadow-[0_20px_60px_rgba(0,0,0,0.95)] space-y-2.5 sm:space-y-3"
             style={{
               borderLeft: `4px solid ${currentWonder.color}`,
               boxShadow: `0 0 35px ${currentWonder.color}25, 0 20px 50px rgba(0,0,0,0.9)`,
@@ -883,9 +883,9 @@ export function SevenWondersBoard() {
             {/* Header: Target Location, Flag & Quick Navigation Chevrons */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-2xl leading-none">{currentWonder.flag}</span>
+                <span className="text-xl sm:text-2xl leading-none">{currentWonder.flag}</span>
                 <span
-                  className="font-game text-[11px] tracking-widest font-bold px-2.5 py-1 rounded"
+                  className="font-game text-[10px] sm:text-[11px] tracking-widest font-bold px-2 py-0.5 rounded"
                   style={{
                     background: 'rgba(0,0,0,0.95)',
                     color: currentWonder.color,
@@ -921,7 +921,7 @@ export function SevenWondersBoard() {
 
             {/* Cinematic Wonder Title */}
             <h2
-              className="font-cinematic text-4xl sm:text-5xl md:text-6xl text-white leading-tight tracking-wide"
+              className="font-cinematic text-3xl sm:text-4xl md:text-5xl text-white leading-tight tracking-wide"
               style={{
                 textShadow: `0 4px 25px rgba(0,0,0,1), 0 0 35px ${currentWonder.color}80`,
               }}
@@ -930,17 +930,17 @@ export function SevenWondersBoard() {
             </h2>
 
             {/* Threat, Bounty & Status Badges */}
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               {/* Stars */}
-              <div className="glass-panel px-3 py-1 border border-white/25 flex items-center gap-1 bg-black/70">
-                <span className="font-game text-[11px] text-white/80 font-bold mr-1">THREAT:</span>
+              <div className="glass-panel px-2.5 py-0.5 border border-white/25 flex items-center gap-1 bg-black/70">
+                <span className="font-game text-[10px] sm:text-[11px] text-white/80 font-bold mr-1">THREAT:</span>
                 {Array.from({ length: 5 }, (_, i) => (
                   <span
                     key={i}
                     className="text-xs"
                     style={{
-                      color: i < currentWonder.stars ? '#ffd700' : 'rgba(255,255,255,0.2)',
-                      textShadow: i < currentWonder.stars ? '0 0 6px #ffd700' : 'none',
+                      color: i < currentWonder.stars ? currentWonder.color : 'rgba(255,255,255,0.2)',
+                      textShadow: i < currentWonder.stars ? `0 0 8px ${currentWonder.color}` : 'none',
                     }}
                   >
                     ★
@@ -950,7 +950,7 @@ export function SevenWondersBoard() {
 
               {/* Bounty */}
               <div
-                className="glass-panel px-3 py-1 border font-game text-xs font-bold tracking-wider bg-black/70"
+                className="font-game text-[10px] sm:text-[11px] font-bold tracking-wider px-2.5 py-0.5 rounded bg-black/85 border"
                 style={{
                   borderColor: `${currentWonder.color}80`,
                   color: currentWonder.status === 'CLEARED' ? '#4ade80' : '#ffd700',
@@ -962,7 +962,7 @@ export function SevenWondersBoard() {
 
               {/* Status */}
               <div
-                className={`font-game text-[11px] font-bold tracking-widest px-2.5 py-1 rounded ${
+                className={`font-game text-[10px] sm:text-[11px] font-bold tracking-widest px-2 py-0.5 rounded ${
                   currentWonder.status === 'CLEARED'
                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/60 font-bold'
                     : 'bg-red-500/25 text-red-300 border border-red-500/60 font-bold'
@@ -973,11 +973,11 @@ export function SevenWondersBoard() {
             </div>
 
             {/* Mission Briefing Text */}
-            <div className="border-l-2 pl-3.5 py-1.5 bg-white/5 rounded-r-lg" style={{ borderColor: currentWonder.color }}>
-              <div className="font-game text-xs text-amber-400 font-bold tracking-widest uppercase mb-1">
+            <div className="border-l-2 pl-3 py-1 bg-white/5 rounded-r-lg" style={{ borderColor: currentWonder.color }}>
+              <div className="font-game text-[10px] sm:text-xs text-amber-400 font-bold tracking-widest uppercase mb-0.5">
                 FIB SURVEILLANCE & MISSION INTEL:
               </div>
-              <p className="font-game text-sm text-white font-medium leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+              <p className="font-game text-xs sm:text-sm text-white font-medium leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,1)] line-clamp-2 sm:line-clamp-3">
                 "{currentWonder.brief}"
               </p>
             </div>

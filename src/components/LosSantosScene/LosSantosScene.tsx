@@ -26,7 +26,7 @@ export function LosSantosScene() {
   }, [stage]);
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col justify-between py-24 px-6 md:px-12 select-none">
+    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between pt-16 sm:pt-20 pb-4 sm:pb-6 px-4 sm:px-8 md:px-12 select-none overflow-hidden">
       {/* Center Cinematic City Title ONLY - Zero Visual Obstruction */}
       <div className="relative z-20 my-auto text-center max-w-4xl mx-auto pointer-events-none px-4">
         <motion.div
@@ -44,7 +44,7 @@ export function LosSantosScene() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.4 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="font-cinematic text-6xl sm:text-8xl md:text-[9rem] text-white leading-none select-none"
+          className="font-cinematic text-5xl sm:text-7xl md:text-8xl text-white leading-none select-none"
           style={{ textShadow: '0 6px 30px rgba(0,0,0,1), 0 0 50px rgba(255,107,53,0.5)' }}
         >
           {stage === 'portal_discovered' ? 'THE PACIFIC JUST BROKE' : 'DEL PERRO PIER'}
@@ -57,7 +57,7 @@ export function LosSantosScene() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: false, amount: 0.3 }}
         transition={{ duration: 0.7, delay: 0.3 }}
-        className="absolute top-24 sm:top-28 right-4 sm:right-10 md:right-16 max-w-xs sm:max-w-sm z-30 pointer-events-none"
+        className="absolute top-20 sm:top-24 right-4 sm:right-8 md:right-12 max-w-xs z-30 pointer-events-none"
       >
         <div className="bg-neutral-950/85 backdrop-blur-xl border-l-4 border-amber-400 border-y border-r border-white/15 rounded-r-xl p-4 sm:p-5 shadow-[0_15px_40px_rgba(0,0,0,0.9),0_0_20px_rgba(255,107,53,0.15)]">
           <div className="flex items-center gap-2 mb-2">
@@ -115,7 +115,7 @@ export function LosSantosScene() {
       )}
 
       {/* Bottom Interactive Action Controls */}
-      <div className="relative z-30 flex flex-col items-center gap-3 mt-auto">
+      <div className="relative z-30 flex flex-col items-center gap-1.5 mt-auto">
         <AnimatePresence mode="wait">
           {stage === 'explore' ? (
             <motion.button
@@ -124,9 +124,9 @@ export function LosSantosScene() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               onClick={() => setStage('portal_discovered')}
-              className="game-btn-orange px-8 py-3.5 text-sm md:text-base flex items-center gap-3 cursor-pointer shadow-xl"
+              className="game-btn-orange px-6 py-2.5 sm:px-8 sm:py-3 text-sm sm:text-base flex items-center gap-2.5 cursor-pointer shadow-xl"
             >
-              <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-xs border border-white/20 font-bold">E</span>
+              <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-xs border border-white/20 font-bold">ENTER / E / SPACE</span>
               <span className="font-bold tracking-wider">SCOUT THE ALLEYWAY [SHAKE THE HEAT] →</span>
             </motion.button>
           ) : (
@@ -135,15 +135,15 @@ export function LosSantosScene() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               onClick={() => scrollToSection('section-portal')}
-              className="game-btn-purple px-10 py-4 text-base md:text-lg flex items-center gap-3 cursor-pointer shadow-[0_0_35px_rgba(179,71,255,0.8)]"
+              className="game-btn-purple px-6 py-2.5 sm:px-10 sm:py-3.5 text-sm sm:text-base md:text-lg flex items-center gap-2.5 cursor-pointer shadow-[0_0_35px_rgba(179,71,255,0.8)]"
             >
-              <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-xs border border-white/30 font-bold">SPACE</span>
+              <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-xs border border-white/30 font-bold">ENTER / SPACE</span>
               <span className="font-bold tracking-wider">DITCH SAN ANDREAS → DIVE INTO THE RIFT →</span>
             </motion.button>
           )}
         </AnimatePresence>
 
-        <div className="font-game text-[11px] text-white/50 tracking-widest">
+        <div className="font-game text-[10px] sm:text-[11px] text-white/50 tracking-widest">
           {character ? `WANTED SUSPECT: ${character.name.toUpperCase()} · ${character.title} · BOUNTY ACTIVE` : '[ SUSPECT UNIDENTIFIED ]'}
         </div>
       </div>
