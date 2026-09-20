@@ -62,7 +62,7 @@ export function DelhiScene() {
   }, []);
 
   return (
-    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between pt-16 sm:pt-20 pb-4 sm:pb-6 px-4 sm:px-8 md:px-12 select-none overflow-hidden">
+    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between pt-14 sm:pt-16 pb-20 px-4 sm:px-8 md:px-12 select-none overflow-hidden">
       {/* Fireworks in twilight sky */}
       <div className="absolute inset-0 pointer-events-none z-5">
         <Firework x={15} y={15} delay={0} />
@@ -88,7 +88,7 @@ export function DelhiScene() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.4 }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="font-cinematic text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-none select-none"
+          className="font-cinematic text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none select-none"
           style={{
             background: 'linear-gradient(135deg, #ff9933 0%, #ffffff 50%, #138808 100%)',
             WebkitBackgroundClip: 'text',
@@ -107,40 +107,40 @@ export function DelhiScene() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: false, amount: 0.3 }}
         transition={{ duration: 0.7, delay: 0.3 }}
-        className="absolute top-20 sm:top-24 right-4 sm:right-8 md:right-12 max-w-xs z-30 pointer-events-none"
+        className="absolute top-16 sm:top-20 right-4 sm:right-8 md:right-12 max-w-xs z-30 pointer-events-none"
       >
-        <div className="bg-neutral-950/85 backdrop-blur-xl border-l-4 border-amber-400 border-y border-r border-white/15 rounded-r-xl p-3.5 sm:p-4 shadow-[0_15px_40px_rgba(0,0,0,0.9),0_0_20px_rgba(255,153,51,0.15)]">
-          <div className="flex items-center gap-2 mb-1.5">
+        <div className="bg-neutral-950/85 backdrop-blur-xl border-l-4 border-amber-400 border-y border-r border-white/15 rounded-r-xl p-3 sm:p-3.5 shadow-[0_15px_40px_rgba(0,0,0,0.9),0_0_20px_rgba(255,153,51,0.15)]">
+          <div className="flex items-center gap-2 mb-1">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-            <span className="font-game text-[10px] tracking-widest text-amber-400 font-bold uppercase">
+            <span className="font-game text-[9px] tracking-widest text-amber-400 font-bold uppercase">
               TACTICAL INTEL // KARTAVYA PATH
             </span>
           </div>
 
-          <p className="font-game text-[11px] sm:text-xs text-white font-medium leading-relaxed mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+          <p className="font-game text-[10px] sm:text-[11px] text-white font-medium leading-relaxed mb-1.5 drop-shadow-[0_2px_4px_rgba(0,0,0,1)] line-clamp-4">
             "Kartavya Path at 2:00 AM. Three miles of polished blacktop flanked by concrete barricades, high-powered floodlights, and elite paramilitary units. India Gate looms at the end like an immovable monolith. Don't touch the horn; the guys in tactical gear don't check ID before firing."
           </p>
 
-          <p className="font-game text-[10px] sm:text-[11px] text-amber-200/90 leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,1)] border-t border-white/10 pt-1.5">
-            Federal heat is spiking. The Ministry of Home Affairs flagged your entry. Put the pedal to the metal and burn rubber east to Kolkata.
+          <p className="font-game text-[9px] sm:text-[10px] text-amber-200/90 leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,1)] border-t border-white/10 pt-1">
+            Federal heat is spiking. Put the pedal to the metal and burn rubber east to Kolkata.
           </p>
         </div>
       </motion.div>
 
-      {/* Bottom Action Controls */}
-      <div className="relative z-30 flex flex-col items-center gap-1.5 mt-auto">
+      {/* Bottom Action Controls - Pinned at bottom so 100% visible on laptop */}
+      <div className="absolute bottom-3 sm:bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1 w-full max-w-xl px-4 pointer-events-auto">
         <motion.button
           onClick={scrollToKolkata}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="game-btn-orange px-6 py-2.5 sm:px-10 sm:py-3.5 text-sm sm:text-base flex items-center gap-2.5 cursor-pointer shadow-[0_0_35px_rgba(255,107,53,0.7)]"
+          className="game-btn-orange px-5 py-2 sm:px-8 sm:py-2.5 text-xs sm:text-sm md:text-base flex items-center gap-2 cursor-pointer shadow-[0_0_35px_rgba(255,107,53,0.7)] justify-center w-full sm:w-auto"
         >
-          <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-xs border border-white/30 font-bold">
+          <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-[10px] sm:text-xs border border-white/30 font-bold">
             ENTER / SPACE
           </span>
           <span className="font-bold tracking-wider">FULL THROTTLE EAST TO KOLKATA [SCROLL DOWN] →</span>
         </motion.button>
-        <div className="font-game text-[10px] sm:text-[11px] text-white/40 tracking-widest">
+        <div className="font-game text-[9px] sm:text-[10px] md:text-[11px] text-white/50 tracking-widest text-center">
           NATIONAL HIGHWAY 19 // NEXT DESTINATION: VICTORIA MEMORIAL, KOLKATA
         </div>
       </div>

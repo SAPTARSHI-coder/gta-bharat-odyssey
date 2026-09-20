@@ -62,7 +62,7 @@ export function KolkataScene() {
   }, []);
 
   return (
-    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between pt-16 sm:pt-20 pb-4 sm:pb-6 px-4 sm:px-8 md:px-12 select-none overflow-hidden">
+    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between pt-14 sm:pt-16 pb-20 px-4 sm:px-8 md:px-12 select-none overflow-hidden">
       {/* Floating subtle glows */}
       <div className="absolute inset-0 pointer-events-none z-5">
         <KolkataGlow x={20} y={15} delay={0} />
@@ -87,7 +87,7 @@ export function KolkataScene() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.4 }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="font-cinematic text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-none select-none"
+          className="font-cinematic text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none select-none"
           style={{
             background: 'linear-gradient(135deg, #66aaff 0%, #ffffff 50%, #ffaa33 100%)',
             WebkitBackgroundClip: 'text',
@@ -106,40 +106,40 @@ export function KolkataScene() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: false, amount: 0.3 }}
         transition={{ duration: 0.7, delay: 0.3 }}
-        className="absolute top-20 sm:top-24 right-4 sm:right-8 md:right-12 max-w-xs z-30 pointer-events-none"
+        className="absolute top-16 sm:top-20 right-4 sm:right-8 md:right-12 max-w-xs z-30 pointer-events-none"
       >
-        <div className="bg-neutral-950/85 backdrop-blur-xl border-l-4 border-cyan-400 border-y border-r border-white/15 rounded-r-xl p-3.5 sm:p-4 shadow-[0_15px_40px_rgba(0,0,0,0.9),0_0_20px_rgba(0,245,255,0.15)]">
-          <div className="flex items-center gap-2 mb-1.5">
+        <div className="bg-neutral-950/85 backdrop-blur-xl border-l-4 border-cyan-400 border-y border-r border-white/15 rounded-r-xl p-3 sm:p-3.5 shadow-[0_15px_40px_rgba(0,0,0,0.9),0_0_20px_rgba(0,245,255,0.15)]">
+          <div className="flex items-center gap-2 mb-1">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-            <span className="font-game text-[10px] tracking-widest text-cyan-400 font-bold uppercase">
+            <span className="font-game text-[9px] tracking-widest text-cyan-400 font-bold uppercase">
               TACTICAL INTEL // VICTORIA MEMORIAL
             </span>
           </div>
 
-          <p className="font-game text-[11px] sm:text-xs text-white font-medium leading-relaxed mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+          <p className="font-game text-[10px] sm:text-[11px] text-white font-medium leading-relaxed mb-1.5 drop-shadow-[0_2px_4px_rgba(0,0,0,1)] line-clamp-4">
             "Yellow cabs fish-tailing across tram tracks, monsoon rain drumming on tin roofs, and three centuries of rebellion in every brick. Victoria Memorial sits like a colonial trophy conquered into a park. Howrah Bridge hasn't moved in eighty years. Your passport is cooked, the FIB has zero jurisdiction, and the chaiwallahs already know your alias. You're an urban legend."
           </p>
 
-          <p className="font-game text-[10px] sm:text-[11px] text-cyan-200/90 leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,1)] border-t border-white/10 pt-1.5">
+          <p className="font-game text-[9px] sm:text-[10px] text-cyan-200/90 leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,1)] border-t border-white/10 pt-1">
             The rift didn't stop in Bharat. Seismic shockwaves just blew open vaults across all Seven Wonders of the World. The heist just went intercontinental.
           </p>
         </div>
       </motion.div>
 
-      {/* Bottom Action Controls */}
-      <div className="relative z-30 flex flex-col items-center gap-1.5 mt-auto">
+      {/* Bottom Action Controls - Pinned at bottom so 100% visible on laptop */}
+      <div className="absolute bottom-3 sm:bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1 w-full max-w-xl px-4 pointer-events-auto">
         <motion.button
           onClick={scrollToWonders}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="game-btn-purple px-6 py-2.5 sm:px-10 sm:py-3.5 text-sm sm:text-base flex items-center gap-2.5 cursor-pointer shadow-[0_0_40px_rgba(179,71,255,0.85)]"
+          className="game-btn-purple px-5 py-2 sm:px-8 sm:py-2.5 text-xs sm:text-sm md:text-base flex items-center gap-2 cursor-pointer shadow-[0_0_40px_rgba(179,71,255,0.85)] justify-center w-full sm:w-auto"
         >
-          <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-xs border border-white/30 font-bold">
+          <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-[10px] sm:text-xs border border-white/30 font-bold">
             ENTER / SPACE
           </span>
           <span className="font-bold tracking-wider">DISCOVER THE 8TH WONDER [SCROLL DOWN] →</span>
         </motion.button>
-        <div className="font-game text-[10px] sm:text-[11px] text-white/40 tracking-widest">
+        <div className="font-game text-[9px] sm:text-[10px] md:text-[11px] text-white/50 tracking-widest text-center">
           THE ETERNAL DREAM MEADOW · THE UNCOPIABLE WONDER · AWAITS
         </div>
       </div>

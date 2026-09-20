@@ -758,7 +758,9 @@ export function SevenWondersBoard() {
         handlePrev();
       } else if (e.key === 'Escape' && isTheaterOpen) {
         setIsTheaterOpen(false);
-      } else if (e.key === 'Enter' && !isTheaterOpen) {
+      } else if ((e.key === 'Enter' || e.key === ' ') && !isTheaterOpen) {
+        if (e.key === ' ') e.preventDefault();
+        sounds.playClick();
         document.getElementById('section-editor')?.scrollIntoView({ behavior: 'smooth' });
       } else {
         const num = parseInt(e.key, 10);
@@ -777,7 +779,7 @@ export function SevenWondersBoard() {
   }, 0);
 
   return (
-    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between select-none overflow-hidden bg-black text-white pt-16 sm:pt-20 pb-3 sm:pb-5 px-4 md:px-12">
+    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between select-none overflow-hidden bg-black text-white pt-14 sm:pt-16 pb-2 px-4 md:px-12">
       {/* FULL BLEED BACKGROUND: Cross-fading 16:9 4K Artwork */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <AnimatePresence mode="wait">
@@ -834,29 +836,29 @@ export function SevenWondersBoard() {
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
             onClick={() => {
               const idx = WONDERS.findIndex(w => w.id === 'dream-meadow');
               if (idx !== -1) handleSelectWonder(idx);
             }}
-            className="glass-panel px-3 py-1.5 text-xs font-game border border-pink-500/40 hover:border-pink-400 text-pink-300 hover:text-white cursor-pointer transition-all flex items-center gap-1.5 bg-black/70 shadow-[0_0_12px_rgba(236,72,153,0.3)]"
+            className="glass-panel px-2.5 py-1 text-[10px] sm:text-xs font-game border border-pink-500/40 hover:border-pink-400 text-pink-300 hover:text-white cursor-pointer transition-all flex items-center gap-1 bg-black/70 shadow-[0_0_12px_rgba(236,72,153,0.3)]"
             title="Jump to 8th Wonder: Dream Meadow"
           >
             <span>🌙</span>
             <span>8TH WONDER</span>
           </button>
 
-          <div className="glass-panel px-3.5 py-1.5 border border-red-500/40 flex items-center gap-2 bg-black/70 backdrop-blur-md">
-            <span className="font-game text-[10px] sm:text-[11px] text-white/70">GLOBAL BOUNTY POOL:</span>
-            <span className="font-cinematic text-base sm:text-lg text-red-400" style={{ textShadow: '0 0 10px #ff4444' }}>
+          <div className="glass-panel px-2.5 py-1 border border-red-500/40 flex items-center gap-1.5 bg-black/70 backdrop-blur-md">
+            <span className="font-game text-[9px] sm:text-[10px] text-white/70">BOUNTY POOL:</span>
+            <span className="font-cinematic text-sm sm:text-base text-red-400" style={{ textShadow: '0 0 10px #ff4444' }}>
               ${totalBounty.toLocaleString()}
             </span>
           </div>
 
           <button
             onClick={() => setIsTheaterOpen(true)}
-            className="glass-panel px-3 py-1.5 text-xs font-game border border-white/20 hover:border-amber-400 text-white/80 hover:text-white cursor-pointer transition-all flex items-center gap-1.5 bg-black/70 backdrop-blur-md"
+            className="glass-panel px-2.5 py-1 text-[10px] sm:text-xs font-game border border-white/20 hover:border-amber-400 text-white/80 hover:text-white cursor-pointer transition-all flex items-center gap-1 bg-black/70 backdrop-blur-md"
             title="Open 4K Fullscreen Theater"
           >
             <span>⛶</span>
@@ -866,7 +868,7 @@ export function SevenWondersBoard() {
       </div>
 
       {/* CENTER STAGE: Left-Aligned GTA Dossier Briefing + Target Intel */}
-      <div className="relative z-20 my-auto py-1 sm:py-2 max-w-xl">
+      <div className="relative z-20 my-auto py-1 max-w-xl">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentWonder.id}
@@ -874,7 +876,7 @@ export function SevenWondersBoard() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 15 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="bg-neutral-950/90 backdrop-blur-2xl p-3.5 sm:p-4 md:p-5 rounded-2xl border border-white/20 shadow-[0_20px_60px_rgba(0,0,0,0.95)] space-y-2.5 sm:space-y-3"
+            className="bg-neutral-950/90 backdrop-blur-2xl p-3 sm:p-4 rounded-xl border border-white/20 shadow-[0_20px_60px_rgba(0,0,0,0.95)] space-y-2"
             style={{
               borderLeft: `4px solid ${currentWonder.color}`,
               boxShadow: `0 0 35px ${currentWonder.color}25, 0 20px 50px rgba(0,0,0,0.9)`,
@@ -882,10 +884,10 @@ export function SevenWondersBoard() {
           >
             {/* Header: Target Location, Flag & Quick Navigation Chevrons */}
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xl sm:text-2xl leading-none">{currentWonder.flag}</span>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-lg sm:text-xl leading-none">{currentWonder.flag}</span>
                 <span
-                  className="font-game text-[10px] sm:text-[11px] tracking-widest font-bold px-2 py-0.5 rounded"
+                  className="font-game text-[9px] sm:text-[10px] tracking-widest font-bold px-2 py-0.5 rounded"
                   style={{
                     background: 'rgba(0,0,0,0.95)',
                     color: currentWonder.color,
@@ -895,7 +897,7 @@ export function SevenWondersBoard() {
                 >
                   TARGET 0{currentIndex + 1} OF 0{WONDERS.length} · {currentWonder.district}
                 </span>
-                <span className="font-game text-xs font-bold text-white/80">{currentWonder.country}</span>
+                <span className="font-game text-[11px] font-bold text-white/80">{currentWonder.country}</span>
               </div>
 
               {/* In-Card Quick Target Chevrons */}
@@ -903,7 +905,7 @@ export function SevenWondersBoard() {
                 <button
                   onClick={handlePrev}
                   aria-label="Previous Target"
-                  className="w-7 h-7 rounded-md bg-white/10 hover:bg-white/25 border border-white/30 hover:border-amber-400 text-white flex items-center justify-center text-sm font-bold cursor-pointer transition-all"
+                  className="w-6 h-6 rounded bg-white/10 hover:bg-white/25 border border-white/30 hover:border-amber-400 text-white flex items-center justify-center text-xs font-bold cursor-pointer transition-all"
                   title="Previous Heist Target (←)"
                 >
                   ‹
@@ -911,7 +913,7 @@ export function SevenWondersBoard() {
                 <button
                   onClick={handleNext}
                   aria-label="Next Target"
-                  className="w-7 h-7 rounded-md bg-white/10 hover:bg-white/25 border border-white/30 hover:border-amber-400 text-white flex items-center justify-center text-sm font-bold cursor-pointer transition-all"
+                  className="w-6 h-6 rounded bg-white/10 hover:bg-white/25 border border-white/30 hover:border-amber-400 text-white flex items-center justify-center text-xs font-bold cursor-pointer transition-all"
                   title="Next Heist Target (→)"
                 >
                   ›
@@ -921,7 +923,7 @@ export function SevenWondersBoard() {
 
             {/* Cinematic Wonder Title */}
             <h2
-              className="font-cinematic text-3xl sm:text-4xl md:text-5xl text-white leading-tight tracking-wide"
+              className="font-cinematic text-2xl sm:text-3xl md:text-4xl text-white leading-tight tracking-wide"
               style={{
                 textShadow: `0 4px 25px rgba(0,0,0,1), 0 0 35px ${currentWonder.color}80`,
               }}
@@ -930,14 +932,14 @@ export function SevenWondersBoard() {
             </h2>
 
             {/* Threat, Bounty & Status Badges */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {/* Stars */}
-              <div className="glass-panel px-2.5 py-0.5 border border-white/25 flex items-center gap-1 bg-black/70">
-                <span className="font-game text-[10px] sm:text-[11px] text-white/80 font-bold mr-1">THREAT:</span>
+              <div className="glass-panel px-2 py-0.5 border border-white/25 flex items-center gap-1 bg-black/70">
+                <span className="font-game text-[9px] sm:text-[10px] text-white/80 font-bold mr-1">THREAT:</span>
                 {Array.from({ length: 5 }, (_, i) => (
                   <span
                     key={i}
-                    className="text-xs"
+                    className="text-[10px] sm:text-xs"
                     style={{
                       color: i < currentWonder.stars ? currentWonder.color : 'rgba(255,255,255,0.2)',
                       textShadow: i < currentWonder.stars ? `0 0 8px ${currentWonder.color}` : 'none',
@@ -950,55 +952,55 @@ export function SevenWondersBoard() {
 
               {/* Bounty */}
               <div
-                className="font-game text-[10px] sm:text-[11px] font-bold tracking-wider px-2.5 py-0.5 rounded bg-black/85 border"
+                className="font-game text-[9px] sm:text-[10px] font-bold tracking-wider px-2 py-0.5 rounded bg-black/85 border"
                 style={{
                   borderColor: `${currentWonder.color}80`,
                   color: currentWonder.status === 'CLEARED' ? '#4ade80' : '#ffd700',
                   textShadow: '0 0 8px currentColor',
                 }}
               >
-                {currentWonder.status === 'CLEARED' ? '✓ BOUNTY CLAIMED' : `BOUNTY: ${currentWonder.bounty}`}
+                {currentWonder.status === 'CLEARED' ? '✓ CLAIMED' : `BOUNTY: ${currentWonder.bounty}`}
               </div>
 
               {/* Status */}
               <div
-                className={`font-game text-[10px] sm:text-[11px] font-bold tracking-widest px-2 py-0.5 rounded ${
+                className={`font-game text-[9px] sm:text-[10px] font-bold tracking-widest px-2 py-0.5 rounded ${
                   currentWonder.status === 'CLEARED'
                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/60 font-bold'
                     : 'bg-red-500/25 text-red-300 border border-red-500/60 font-bold'
                 }`}
               >
-                {currentWonder.status === 'CLEARED' ? '✓ CLEARED' : '⚡ ACTIVE TARGET'}
+                {currentWonder.status === 'CLEARED' ? '✓ CLEARED' : '⚡ ACTIVE'}
               </div>
             </div>
 
             {/* Mission Briefing Text */}
-            <div className="border-l-2 pl-3 py-1 bg-white/5 rounded-r-lg" style={{ borderColor: currentWonder.color }}>
-              <div className="font-game text-[10px] sm:text-xs text-amber-400 font-bold tracking-widest uppercase mb-0.5">
-                FIB SURVEILLANCE & MISSION INTEL:
+            <div className="border-l-2 pl-2.5 py-0.5 bg-white/5 rounded-r-lg" style={{ borderColor: currentWonder.color }}>
+              <div className="font-game text-[9px] sm:text-[10px] text-amber-400 font-bold tracking-widest uppercase mb-0.5">
+                FIB SURVEILLANCE & INTEL:
               </div>
-              <p className="font-game text-xs sm:text-sm text-white font-medium leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,1)] line-clamp-2 sm:line-clamp-3">
+              <p className="font-game text-xs text-white font-medium leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,1)] line-clamp-2">
                 "{currentWonder.brief}"
               </p>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
               <button
                 onClick={handleCustomizeInEditor}
-                className="game-btn-purple text-xs sm:text-sm px-6 py-2.5 flex items-center gap-2 cursor-pointer shadow-[0_0_25px_rgba(179,71,255,0.7)]"
+                className="game-btn-purple text-xs px-4 py-1.5 flex items-center gap-1.5 cursor-pointer shadow-[0_0_20px_rgba(179,71,255,0.7)]"
               >
-                <span className="px-1.5 py-0.5 rounded bg-black/40 font-mono text-[10px] border border-white/30 font-bold">
+                <span className="px-1 py-0.2 rounded bg-black/40 font-mono text-[9px] border border-white/30 font-bold">
                   E
                 </span>
-                <span className="font-bold tracking-wider">
+                <span className="font-bold tracking-wider text-[11px]">
                   FORGE WANTED POSTER →
                 </span>
               </button>
 
               <button
                 onClick={() => setIsTheaterOpen(true)}
-                className="glass-panel px-4 py-2.5 font-game text-xs text-white font-bold hover:text-cyan-300 border border-white/30 hover:border-cyan-400 cursor-pointer transition-colors bg-black/70"
+                className="glass-panel px-3 py-1.5 font-game text-[11px] text-white font-bold hover:text-cyan-300 border border-white/30 hover:border-cyan-400 cursor-pointer transition-colors bg-black/70"
               >
                 4K HEIST INTEL 👁️
               </button>
@@ -1007,34 +1009,34 @@ export function SevenWondersBoard() {
         </AnimatePresence>
       </div>
 
-      {/* BOTTOM: Filmstrip Dial of all 7 Wonders */}
-      <div className="relative z-20 w-full pt-2">
+      {/* BOTTOM: Filmstrip Dial of all 7 Wonders + Prominent Enter/Space Action */}
+      <div className="relative z-20 w-full mt-auto flex flex-col gap-1 pb-1">
         {/* Filmstrip selector track with flanking chevrons */}
-        <div className="flex items-center justify-center gap-2 sm:gap-3 py-2 px-2 max-w-5xl mx-auto">
+        <div className="flex items-center justify-center gap-1.5 sm:gap-2 max-w-5xl mx-auto">
           <button
             onClick={handlePrev}
             aria-label="Previous Target"
-            className="shrink-0 w-8 sm:w-10 h-14 sm:h-16 rounded-lg glass-panel border border-white/20 hover:border-amber-400 text-white/70 hover:text-white flex items-center justify-center text-xl font-bold cursor-pointer transition-all hover:scale-105 bg-black/70"
+            className="shrink-0 w-7 sm:w-8 h-10 sm:h-12 rounded glass-panel border border-white/20 hover:border-amber-400 text-white/70 hover:text-white flex items-center justify-center text-lg font-bold cursor-pointer transition-all hover:scale-105 bg-black/70"
             title="Previous Heist Target"
           >
             ‹
           </button>
 
-          <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto py-1 px-1 no-scrollbar">
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-0.5 px-1 no-scrollbar">
             {WONDERS.map((w, idx) => {
               const isSelected = idx === currentIndex;
               return (
                 <button
                   key={w.id}
                   onClick={() => handleSelectWonder(idx)}
-                  className={`relative group shrink-0 rounded-lg overflow-hidden transition-all duration-300 cursor-pointer ${
+                  className={`relative group shrink-0 rounded-md overflow-hidden transition-all duration-300 cursor-pointer ${
                     isSelected
-                      ? 'w-24 sm:w-32 h-14 sm:h-16 scale-105'
-                      : 'w-16 sm:w-20 h-12 sm:h-14 opacity-55 hover:opacity-100 hover:scale-100'
+                      ? 'w-20 sm:w-24 h-11 sm:h-13 scale-105'
+                      : 'w-14 sm:w-16 h-9 sm:h-10 opacity-55 hover:opacity-100 hover:scale-100'
                   }`}
                   style={{
                     border: isSelected ? `2px solid ${w.color}` : '1px solid rgba(255,255,255,0.2)',
-                    boxShadow: isSelected ? `0 0 20px ${w.color}80, inset 0 0 10px ${w.color}40` : 'none',
+                    boxShadow: isSelected ? `0 0 15px ${w.color}80, inset 0 0 8px ${w.color}40` : 'none',
                   }}
                 >
                   <img
@@ -1043,8 +1045,8 @@ export function SevenWondersBoard() {
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-                  <div className="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-[10px] font-game">
-                    <span className="text-xs">{w.flag}</span>
+                  <div className="absolute bottom-0.5 left-1 right-1 flex items-center justify-between text-[9px] font-game">
+                    <span className="text-[10px]">{w.flag}</span>
                     <span
                       className="font-bold truncate"
                       style={{ color: isSelected ? w.color : '#fff' }}
@@ -1060,32 +1062,36 @@ export function SevenWondersBoard() {
           <button
             onClick={handleNext}
             aria-label="Next Target"
-            className="shrink-0 w-8 sm:w-10 h-14 sm:h-16 rounded-lg glass-panel border border-white/20 hover:border-amber-400 text-white/70 hover:text-white flex items-center justify-center text-xl font-bold cursor-pointer transition-all hover:scale-105 bg-black/70"
+            className="shrink-0 w-7 sm:w-8 h-10 sm:h-12 rounded glass-panel border border-white/20 hover:border-amber-400 text-white/70 hover:text-white flex items-center justify-center text-lg font-bold cursor-pointer transition-all hover:scale-105 bg-black/70"
             title="Next Heist Target"
           >
             ›
           </button>
         </div>
 
-        {/* Keyboard hint & Direct Next Chapter button */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-game text-white/80 pt-2 border-t border-white/15 max-w-5xl mx-auto">
-          <div className="flex items-center gap-2">
-            <span className="px-1.5 py-0.5 rounded bg-white/15 border border-white/30 font-mono text-[10px] text-amber-400 font-bold">
-              ← / →
-            </span>
-            <span className="text-white/90 font-medium">USE ARROW KEYS OR [1-8] TO CYCLE TARGETS</span>
-          </div>
-
-          <button
+        {/* Prominent Next Chapter Button with ENTER / SPACE indicator */}
+        <div className="flex flex-col items-center gap-1 w-full pt-1 border-t border-white/15 max-w-xl mx-auto">
+          <motion.button
             onClick={() => {
               sounds.playClick();
               document.getElementById('section-editor')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="text-amber-400 hover:text-amber-300 font-bold transition-colors cursor-pointer flex items-center gap-1.5 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="game-btn-orange px-5 py-2 sm:px-8 sm:py-2.5 text-xs sm:text-sm flex items-center gap-2 cursor-pointer shadow-[0_0_30px_rgba(255,107,53,0.7)] justify-center w-full sm:w-auto"
           >
-            <span>ADVANCE TO CRIME LAB (15 HEIST TEMPLATES)</span>
-            <span>→</span>
-          </button>
+            <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-[10px] sm:text-xs border border-white/30 font-bold text-amber-300">
+              ENTER / SPACE
+            </span>
+            <span className="font-bold tracking-wider">
+              ADVANCE TO CRIME LAB (15 HEIST TEMPLATES) [SCROLL DOWN] →
+            </span>
+          </motion.button>
+          <div className="flex items-center gap-2 sm:gap-3 text-[9px] sm:text-[10px] font-game text-white/60 tracking-wider text-center">
+            <span>USE ARROW KEYS OR [1-8] TO CYCLE TARGETS</span>
+            <span>•</span>
+            <span>PRESS ENTER / SPACE TO ADVANCE</span>
+          </div>
         </div>
       </div>
 

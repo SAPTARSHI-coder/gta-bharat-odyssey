@@ -90,25 +90,25 @@ export function Landing() {
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.9, delay: 0.4 }}
-          className="mb-2"
+          className="mb-1"
         >
           <h1
-            className="font-cinematic text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] tracking-wider leading-none text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.9)]"
+            className="font-cinematic text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wider leading-none text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.9)]"
             style={{
               textShadow: '0 0 40px rgba(255,107,53,0.5), 0 0 80px rgba(179,71,255,0.4)',
             }}
           >
             LOS SANTOS
           </h1>
-          <div className="flex items-center justify-center gap-4 my-[-10px] md:my-[-20px]">
-            <span className="h-[2px] w-12 md:w-28 bg-gradient-to-r from-transparent to-orange-500" />
-            <span className="font-cinematic text-2xl md:text-4xl text-amber-400 tracking-widest">
+          <div className="flex items-center justify-center gap-3 my-[-6px] md:my-[-10px]">
+            <span className="h-[2px] w-10 md:w-20 bg-gradient-to-r from-transparent to-orange-500" />
+            <span className="font-cinematic text-xl md:text-3xl text-amber-400 tracking-widest">
               TO
             </span>
-            <span className="h-[2px] w-12 md:w-28 bg-gradient-to-l from-transparent to-green-500" />
+            <span className="h-[2px] w-10 md:w-20 bg-gradient-to-l from-transparent to-green-500" />
           </div>
           <h1
-            className="font-cinematic text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] tracking-wider leading-none"
+            className="font-cinematic text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wider leading-none"
             style={{
               background: 'linear-gradient(135deg, #ff9933 0%, #ffffff 50%, #138808 100%)',
               WebkitBackgroundClip: 'text',
@@ -126,7 +126,7 @@ export function Landing() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="font-game text-base sm:text-xl md:text-2xl text-white/90 tracking-[0.25em] font-semibold mb-3"
+          className="font-game text-sm sm:text-base md:text-lg text-white/90 tracking-[0.25em] font-semibold mb-1.5"
         >
           "SAME DREAMS. A DIFFERENT MAP."
         </motion.p>
@@ -135,12 +135,10 @@ export function Landing() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.0 }}
-          className="text-white/75 text-xs sm:text-sm md:text-base max-w-2xl mx-auto mb-8 font-game leading-relaxed"
+          className="text-white/75 text-xs sm:text-sm max-w-xl mx-auto mb-4 font-game leading-relaxed line-clamp-2 sm:line-clamp-none"
         >
-          You're wanted by the LSPD, the repo man is hot on your tail, and your Comet is overheating on Del Perro.
-          Then the Pacific tears wide open. Ditch San Andreas, jump the cosmic singularity, and take over the streets of Bharat —
-          drifting through Mumbai traffic, cutting through Delhi motorcades, hitting Kolkata's marble palaces, and raiding the 7 Wonders of the World.
-          Then forge your official wanted poster in the Unlayer Editor before the feds trace your IP.
+          Ditch San Andreas, jump the cosmic singularity, and take over the streets of Bharat —
+          drifting through Mumbai, cutting through Delhi, hitting Kolkata, and raiding the 7 Wonders of the World.
         </motion.p>
 
         {/* Primary Call to Action */}
@@ -148,12 +146,15 @@ export function Landing() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.2 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3"
         >
           <button
             onClick={() => goToScene('character')}
-            className="game-btn-purple text-base md:text-lg px-12 py-4 relative group shadow-[0_0_35px_rgba(179,71,255,0.6)] cursor-pointer"
+            className="game-btn-purple text-xs sm:text-sm md:text-base px-6 py-2.5 sm:px-10 sm:py-3 relative group shadow-[0_0_35px_rgba(179,71,255,0.6)] cursor-pointer flex items-center gap-2"
           >
+            <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-[10px] sm:text-xs border border-white/30 font-bold text-purple-300">
+              ENTER / SPACE
+            </span>
             <span className="relative z-10 font-bold tracking-widest">▶ HIT THE STREETS [START STORY]</span>
             <motion.div
               className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -162,9 +163,9 @@ export function Landing() {
 
           <button
             onClick={() => goToScene('editor')}
-            className="game-btn-orange text-sm md:text-base px-8 py-4 cursor-pointer font-bold tracking-wider"
+            className="game-btn-orange text-xs sm:text-sm px-5 py-2.5 sm:px-6 sm:py-3 cursor-pointer font-bold tracking-wider"
           >
-            🎨 FORGE WANTED POSTER [SKIP]
+            🎨 FORGE POSTER [SKIP]
           </button>
         </motion.div>
       </div>

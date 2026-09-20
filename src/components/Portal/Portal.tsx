@@ -54,9 +54,9 @@ export function Portal() {
   }, [phase]);
 
   return (
-    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between pt-16 sm:pt-20 pb-4 sm:pb-6 px-4 sm:px-6 select-none overflow-hidden">
-      {/* Narrative Header */}
-      <div className="relative z-20 text-center max-w-2xl mx-auto pointer-events-none">
+    <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between pt-14 sm:pt-16 pb-20 px-4 sm:px-8 md:px-12 select-none overflow-hidden">
+      {/* Cinematic Top Header / Warning */}
+      <div className="relative z-20 text-center max-w-2xl mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -69,21 +69,20 @@ export function Portal() {
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.4 }}
-          className="font-cinematic text-4xl sm:text-5xl md:text-6xl text-white mb-1 leading-none"
+          className="font-cinematic text-3xl sm:text-4xl md:text-5xl text-white mb-1 leading-none"
           style={{ textShadow: '0 0 40px #b347ff' }}
         >
           NO TURNING BACK
         </motion.h2>
-        <p className="text-white/80 font-game text-xs sm:text-sm tracking-wider max-w-xl mx-auto leading-relaxed line-clamp-2 sm:line-clamp-none">
+        <p className="text-white/80 font-game text-[11px] sm:text-xs tracking-wider max-w-xl mx-auto leading-relaxed line-clamp-2">
           The singularity is sucking in crushed Sprunk cans, police radio chatter, and the stench of burnt clutch.
-          Lester's encrypted burner line dropped to dead air. Your LSPD rap sheet is pinned at five stars.
           GPS reads: <span className="text-cyan-300 font-bold">WARP VECTOR: BHARAT</span>. Jump or get cuffed.
         </p>
       </div>
 
       {/* Central Portal Vortex Interactive Target */}
-      <div className="relative z-20 flex flex-col items-center my-auto py-1 sm:py-2">
-        <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 flex items-center justify-center scale-90 sm:scale-100">
+      <div className="relative z-20 flex flex-col items-center my-auto py-1">
+        <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 flex items-center justify-center scale-90 sm:scale-100">
           <PortalRing radius={190} color="rgba(179,71,255,0.25)" duration={22} opacity={0.3} />
           <PortalRing radius={165} color="rgba(0,245,255,0.4)" duration={16} opacity={0.5} />
           <PortalRing radius={140} color="#b347ff" duration={11} opacity={0.7} />
@@ -93,8 +92,8 @@ export function Portal() {
           <motion.div
             className="absolute rounded-full flex items-center justify-center cursor-pointer"
             style={{
-              width: 140,
-              height: 140,
+              width: 130,
+              height: 130,
               background: 'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(179,71,255,0.85) 35%, rgba(0,245,255,0.6) 70%, transparent 100%)',
               boxShadow: '0 0 60px #b347ff, 0 0 120px #00f5ff',
             }}
@@ -108,7 +107,7 @@ export function Portal() {
             onClick={scrollToMumbai}
           >
             <motion.div
-              className="text-3xl sm:text-4xl text-white font-bold"
+              className="text-2xl sm:text-3xl text-white font-bold"
               animate={{ rotate: [0, 360] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
             >
@@ -118,20 +117,20 @@ export function Portal() {
         </div>
       </div>
 
-      {/* Enter Button Action */}
-      <div className="relative z-30 flex flex-col items-center gap-1.5 mt-auto">
+      {/* Enter Button Action - Pinned at bottom so 100% visible on laptop */}
+      <div className="absolute bottom-3 sm:bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1 w-full max-w-xl px-4 pointer-events-auto">
         <motion.button
           onClick={scrollToMumbai}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="game-btn-purple text-sm sm:text-base px-8 py-2.5 sm:px-12 sm:py-3.5 flex items-center gap-2.5 cursor-pointer shadow-[0_0_40px_rgba(179,71,255,0.9)]"
+          className="game-btn-purple text-xs sm:text-sm md:text-base px-6 py-2 sm:px-10 sm:py-2.5 flex items-center gap-2 cursor-pointer shadow-[0_0_40px_rgba(179,71,255,0.9)] justify-center w-full sm:w-auto"
         >
-          <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-xs border border-white/30 font-bold">
+          <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-[10px] sm:text-xs border border-white/30 font-bold">
             ENTER / E / SPACE
           </span>
           <span className="font-bold tracking-wider">PUNCH IT → WARP TO MUMBAI</span>
         </motion.button>
-        <div className="font-game text-[10px] sm:text-xs text-cyan-300/70 tracking-widest">
+        <div className="font-game text-[9px] sm:text-[10px] md:text-[11px] text-cyan-300/70 tracking-widest text-center">
           ⚡ SINGULARITY LOCKED: COLABA HARBOR, MUMBAI, BHARAT ⚡
         </div>
       </div>

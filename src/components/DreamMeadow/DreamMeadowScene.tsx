@@ -277,7 +277,7 @@ export function DreamMeadowScene() {
   return (
     <div
       onClick={handleMeadowClick}
-      className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between select-none overflow-hidden bg-[#02020a] text-white pt-16 sm:pt-20 pb-3 sm:pb-5 px-4 sm:px-8 md:px-12 cursor-pointer"
+      className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between select-none overflow-hidden bg-[#02020a] text-white pt-14 sm:pt-16 pb-20 px-4 sm:px-8 md:px-12 cursor-pointer"
     >
       {/* 1. MASTER CINEMATIC FULL-BLEED BACKGROUND ARTWORK */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -456,39 +456,39 @@ export function DreamMeadowScene() {
       </div>
 
       {/* TOP HEADER: Chapter Badge + Celestial Bounty + Ambient Serenade Button */}
-      <div className="relative z-20 w-full flex flex-wrap items-center justify-between gap-3 max-w-7xl mx-auto">
-        <div className="flex items-center gap-2.5">
-          <span className="w-3 h-3 rounded-full bg-pink-400 animate-pulse shadow-[0_0_12px_#ec4899]" />
-          <span className="hud-element text-pink-300 text-xs md:text-sm tracking-[0.35em] font-bold">
-            ★ CHAPTER 08: THE 8TH WONDER OF THE WORLD // UNCHARTED SANCTUARY ★
+      <div className="relative z-20 w-full flex flex-wrap items-center justify-between gap-2 max-w-7xl mx-auto">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-pink-400 animate-pulse shadow-[0_0_10px_#ec4899]" />
+          <span className="hud-element text-pink-300 text-[10px] sm:text-xs md:text-sm tracking-[0.25em] font-bold">
+            ★ CHAPTER 08: THE 8TH WONDER // UNCHARTED SANCTUARY ★
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {/* Audio Serenade Synthesizer */}
           <button
             onClick={(e) => {
               e.stopPropagation();
               toggleSerenade();
             }}
-            className={`glass-panel px-3.5 py-1.5 border flex items-center gap-2 cursor-pointer transition-all ${
+            className={`glass-panel px-2.5 py-1 border flex items-center gap-1.5 cursor-pointer transition-all ${
               isSerenadePlaying
-                ? 'border-pink-400 bg-pink-950/70 text-pink-200 shadow-[0_0_16px_rgba(236,72,153,0.6)]'
+                ? 'border-pink-400 bg-pink-950/70 text-pink-200 shadow-[0_0_12px_rgba(236,72,153,0.6)]'
                 : 'border-white/20 hover:border-pink-300 text-white/80 hover:text-white bg-black/70'
             }`}
             title="Toggle Ambient Moonlight Serenade (Synthesized via Web Audio)"
           >
             <span>{isSerenadePlaying ? '🔊' : '🎵'}</span>
-            <span className="font-game text-xs font-bold">
-              {isSerenadePlaying ? 'SERENADE PLAYING' : 'MOONLIGHT SERENADE'}
+            <span className="font-game text-[10px] sm:text-xs font-bold">
+              {isSerenadePlaying ? 'SERENADE ON' : 'SERENADE'}
             </span>
           </button>
 
           {/* Bounty Tag */}
-          <div className="glass-panel px-3.5 py-1.5 border border-pink-500/50 flex items-center gap-2 bg-black/70 backdrop-blur-md">
-            <span className="font-game text-[10px] sm:text-[11px] text-white/70">BOUNTY VALUATION:</span>
-            <span className="font-cinematic text-base sm:text-lg text-pink-300" style={{ textShadow: '0 0 12px #ec4899' }}>
-              PRICELESS / UNCONDITIONAL
+          <div className="glass-panel px-2.5 py-1 border border-pink-500/50 flex items-center gap-1.5 bg-black/70 backdrop-blur-md">
+            <span className="font-game text-[9px] sm:text-[10px] text-white/70">BOUNTY:</span>
+            <span className="font-cinematic text-sm sm:text-base text-pink-300" style={{ textShadow: '0 0 10px #ec4899' }}>
+              PRICELESS
             </span>
           </div>
 
@@ -497,7 +497,7 @@ export function DreamMeadowScene() {
               e.stopPropagation();
               setIsWhisperOpen(prev => !prev);
             }}
-            className={`glass-panel px-3 py-1.5 text-xs font-game border flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`glass-panel px-2.5 py-1 text-[10px] sm:text-xs font-game border flex items-center gap-1 cursor-pointer transition-all ${
               isWhisperOpen
                 ? 'border-pink-400 bg-pink-950/60 text-pink-200'
                 : 'border-white/20 hover:border-pink-300 text-white/80 hover:text-white bg-black/70'
@@ -505,7 +505,7 @@ export function DreamMeadowScene() {
             title="Toggle Romantic Whispers"
           >
             <span>💬</span>
-            <span className="hidden sm:inline">{isWhisperOpen ? 'HIDE WHISPERS' : 'SHOW WHISPERS'}</span>
+            <span className="hidden sm:inline">{isWhisperOpen ? 'HIDE' : 'WHISPERS'}</span>
           </button>
 
           <button
@@ -513,7 +513,7 @@ export function DreamMeadowScene() {
               e.stopPropagation();
               setIsTheaterOpen(true);
             }}
-            className="glass-panel px-3 py-1.5 text-xs font-game border border-white/20 hover:border-pink-300 text-white/80 hover:text-white cursor-pointer transition-all flex items-center gap-1.5 bg-black/70"
+            className="glass-panel px-2.5 py-1 text-[10px] sm:text-xs font-game border border-white/20 hover:border-pink-300 text-white/80 hover:text-white cursor-pointer transition-all flex items-center gap-1 bg-black/70"
             title="Open 4K Moonlight Theater"
           >
             <span>⛶</span>
@@ -657,11 +657,11 @@ export function DreamMeadowScene() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               onClick={() => setIsWhisperOpen(true)}
-              className="ml-auto glass-panel px-3.5 py-1.5 rounded-xl border border-pink-400/50 bg-neutral-950/90 hover:bg-neutral-900 text-pink-200 hover:text-white flex items-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(236,72,153,0.35)] transition-all"
+              className="ml-auto glass-panel px-3 py-1.5 rounded-xl border border-pink-400/50 bg-neutral-950/90 hover:bg-neutral-900 text-pink-200 hover:text-white flex items-center gap-1.5 cursor-pointer shadow-[0_0_20px_rgba(236,72,153,0.35)] transition-all"
             >
-              <span className="text-sm">🌙</span>
-              <span className="font-game text-[11px] font-bold tracking-wider">WHISPERS & MAGIC</span>
-              <span className="text-[9px] text-pink-300 font-mono px-1 py-0.5 rounded bg-pink-900/60">
+              <span className="text-xs">🌙</span>
+              <span className="font-game text-[10px] sm:text-[11px] font-bold tracking-wider">WHISPERS</span>
+              <span className="text-[9px] text-pink-300 font-mono px-1 py-0.2 rounded bg-pink-900/60">
                 OPEN ▴
               </span>
             </motion.button>
@@ -669,24 +669,24 @@ export function DreamMeadowScene() {
         </AnimatePresence>
       </div>
 
-      {/* BOTTOM ACTION CONTROLS: Identical layout to Mumbai, Delhi, and Kolkata scenes */}
+      {/* BOTTOM ACTION CONTROLS: Absolute pinned to bottom so it is 100% visible on any screen */}
       <div
         onClick={e => e.stopPropagation()}
-        className="relative z-20 flex flex-col items-center gap-1.5 mt-auto max-w-xl mx-auto w-full"
+        className="absolute bottom-3 sm:bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1 w-full max-w-xl px-4 pointer-events-auto"
       >
         <motion.button
           onClick={scrollToWonders}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="game-btn-purple px-6 py-2.5 sm:px-10 sm:py-3 text-sm sm:text-base flex items-center gap-2.5 cursor-pointer shadow-[0_0_35px_rgba(236,72,153,0.85)] border border-pink-400/50 justify-center w-full sm:w-auto"
+          className="game-btn-purple px-5 py-2 sm:px-8 sm:py-2.5 text-xs sm:text-sm md:text-base flex items-center gap-2 cursor-pointer shadow-[0_0_35px_rgba(236,72,153,0.85)] border border-pink-400/50 justify-center w-full sm:w-auto"
         >
-          <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-xs border border-white/30 font-bold text-pink-300">
+          <span className="px-2 py-0.5 rounded bg-black/40 font-mono text-[10px] sm:text-xs border border-white/30 font-bold text-pink-300">
             ENTER / SPACE
           </span>
           <span className="font-bold tracking-wider">RAID THE 7 WONDERS HEIST BOARD [SCROLL DOWN] →</span>
         </motion.button>
 
-        <div className="flex items-center gap-3 sm:gap-4 text-[10px] sm:text-[11px] font-game text-white/50 tracking-widest">
+        <div className="flex items-center gap-2 sm:gap-3 text-[9px] sm:text-[10px] md:text-[11px] font-game text-white/50 tracking-wider text-center">
           <button
             onClick={scrollToKolkata}
             className="text-white/40 hover:text-pink-300 transition-colors cursor-pointer"
