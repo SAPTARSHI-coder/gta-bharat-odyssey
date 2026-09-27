@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { ScreenRainCaustics } from '../shared/LivingSceneFX';
 
 function KolkataGlow({ x, y, delay }: { x: number; y: number; delay: number }) {
   const sparks = Array.from({ length: 8 }, (_, i) => i);
@@ -69,6 +70,7 @@ export function KolkataScene() {
         <KolkataGlow x={82} y={22} delay={0.7} />
         <KolkataGlow x={45} y={12} delay={1.4} />
       </div>
+      <ScreenRainCaustics count={18} />
 
       {/* Center Cinematic City Title ONLY - Zero Visual Obstruction */}
       <div className="relative z-20 my-auto text-center max-w-4xl mx-auto pointer-events-none px-4">

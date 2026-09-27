@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useGame } from '../../context/GameContext';
 import { sounds } from '../../utils/audio';
+import { GTARadio } from './GTARadio';
+import type { ScreenFilterMode } from '../../types';
 
 interface TopBarProps {
   activeSectionId: string;
@@ -24,7 +26,7 @@ const SECTION_TITLES: Record<string, { title: string; location: string; step: nu
 };
 
 export function HatomTopBar({ activeSectionId, progressPercent, onNavigate }: TopBarProps) {
-  const { character } = useGame();
+  const { character, screenFilter, setScreenFilter } = useGame();
   const [soundActive, setSoundActive] = useState(true);
   const info = SECTION_TITLES[activeSectionId] || SECTION_TITLES['section-landing'];
 
@@ -96,6 +98,27 @@ export function HatomTopBar({ activeSectionId, progressPercent, onNavigate }: To
               <span className="font-game text-xs text-purple-200 font-bold">{character.name}</span>
             </div>
           )}
+
+          {/* GTA In-Car Radio Tuner */}
+          <GTARadio />
+
+          {/* Screen FX Shader Mode */}
+          <button
+            onClick={() => {
+              sounds.playClick();
+              const filterOrder: ScreenFilterMode[] = ['cinematic', 'cctv', 'vhs', 'neon'];
+              const current = screenFilter || 'cinematic';
+              const next = filterOrder[(filterOrder.indexOf(current) + 1) % filterOrder.length];
+              setScreenFilter(next);
+            }}
+            title="Toggle Visual Camera Shader (4K / CCTV / VHS / Neon)"
+            className="glass-panel px-2.5 py-1 border border-white/20 hover:border-cyan-400 text-xs cursor-pointer transition-colors flex items-center gap-1.5"
+          >
+            <span>{screenFilter === 'cctv' ? '📹' : screenFilter === 'vhs' ? '📼' : screenFilter === 'neon' ? '⚡' : '🎬'}</span>
+            <span className="font-game text-[10px] text-white/80 hidden xl:inline uppercase font-bold tracking-wider">
+              {screenFilter === 'cctv' ? 'CCTV' : screenFilter === 'vhs' ? 'VHS' : screenFilter === 'neon' ? 'NEON' : '4K'}
+            </span>
+          </button>
 
           <button
             onClick={() => {

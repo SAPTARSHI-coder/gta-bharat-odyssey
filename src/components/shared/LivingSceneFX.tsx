@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 // 1. Water Ripple Effect with SVG Displacement
@@ -310,3 +310,46 @@ export function RiverMist() {
     </div>
   );
 }
+
+// 8. Lens Glass Rain Droplet Caustics
+export function ScreenRainCaustics({ count = 18 }: { count?: number }) {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden z-4 select-none">
+      {Array.from({ length: count }).map((_, i) => {
+        const left = `${(i * 100) / count + (Math.sin(i * 99) * 3)}%`;
+        const top = `${10 + ((i * 37) % 75)}%`;
+        const size = 3 + (i % 4) * 2;
+        const dripDuration = 6 + (i % 5) * 2;
+        const delay = (i % 6) * 0.8;
+
+        return (
+          <motion.div
+            key={i}
+            className="absolute rounded-full"
+            style={{
+              left,
+              top,
+              width: `${size}px`,
+              height: `${size * 1.4}px`,
+              background: 'radial-gradient(ellipse at 35% 30%, rgba(255,255,255,0.85) 0%, rgba(200,230,255,0.4) 40%, rgba(100,150,220,0.1) 80%, transparent 100%)',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.4), inset 0 0 2px rgba(255,255,255,0.6)',
+              filter: 'blur(0.3px)',
+            }}
+            animate={{
+              y: [0, 40, 110],
+              opacity: [0, 0.85, 0.8, 0],
+              scaleY: [1, 1.4, 1.8],
+            }}
+            transition={{
+              duration: dripDuration,
+              delay,
+              repeat: Infinity,
+              ease: 'easeIn',
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+

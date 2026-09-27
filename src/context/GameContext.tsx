@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
-import { GameState, Scene, Character } from '../types';
+import { GameState, Scene, Character, ScreenFilterMode } from '../types';
 
 interface GameContextValue extends GameState {
   goToScene: (scene: Scene) => void;
   setCharacter: (char: Character) => void;
   setFinalPoster: (dataUrl: string) => void;
   setSelectedTemplateId: (id: string) => void;
+  setScreenFilter: (filter: ScreenFilterMode) => void;
   resetGame: () => void;
 }
 
@@ -15,6 +16,7 @@ const defaultState: GameState = {
   finalPosterDataUrl: null,
   journeyStartTime: null,
   selectedTemplateId: 'official-poster',
+  screenFilter: 'cinematic',
 };
 
 const GameContext = createContext<GameContextValue | null>(null);
@@ -42,6 +44,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setState(prev => ({ ...prev, selectedTemplateId }));
   }, []);
 
+  const setScreenFilter = useCallback((screenFilter: ScreenFilterMode) => {
+    setState(prev => ({ ...prev, screenFilter }));
+  }, []);
+
   const resetGame = useCallback(() => {
     setState(defaultState);
     const landing = document.getElementById('section-landing');
@@ -51,7 +57,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <GameContext.Provider value={{ ...state, goToScene, setCharacter, setFinalPoster, setSelectedTemplateId, resetGame }}>
+    <GameContext.Provider value={{ ...state, goToScene, setCharacter, setFinalPoster, setSelectedTemplateId, setScreenFilter, resetGame }}>
       {children}
     </GameContext.Provider>
   );

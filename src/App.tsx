@@ -16,6 +16,7 @@ import { HatomTopBar } from './components/HUD/HatomTopBar';
 import { HatomNavRail, CHAPTERS } from './components/HUD/HatomNavRail';
 import { GTAMinimap } from './components/HUD/GTAMinimap';
 import { GTAMissionBox } from './components/HUD/GTAMissionBox';
+import { ScreenFilterOverlay } from './components/shared/ScreenFilterOverlay';
 
 const SECTION_MINIMAP: Record<string, { location: string; zone: 'beach' | 'urban' | 'monument' | 'gateway' }> = {
   'section-landing':      { location: 'DEL PERRO PIER, LOS SANTOS', zone: 'beach' },
@@ -178,6 +179,9 @@ export default function App() {
     <div ref={containerRef} className="relative w-full min-h-screen bg-black text-white selection:bg-purple-500 selection:text-white">
       {/* 1. Hatom-Style Fixed Background Manager with Seamless Cross-Fading */}
       <HatomBackgroundManager activeSectionId={activeSectionId} />
+
+      {/* Screen Shader FX Overlay (CCTV / VHS / Neon / 4K) */}
+      <ScreenFilterOverlay />
 
       {/* 2. Top Navigation & Progress Bar */}
       <HatomTopBar

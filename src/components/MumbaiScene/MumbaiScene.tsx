@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { ScreenRainCaustics } from '../shared/LivingSceneFX';
 
 function Lanterns() {
   return (
@@ -72,6 +73,7 @@ export function MumbaiScene() {
   return (
     <div className="relative h-screen min-h-[100dvh] w-full flex flex-col justify-between pt-14 sm:pt-16 pb-20 px-4 sm:px-8 md:px-12 select-none overflow-hidden">
       <Lanterns />
+      <ScreenRainCaustics count={16} />
 
       {/* Center Cinematic City Title ONLY - Zero Visual Obstruction */}
       <div className="relative z-20 my-auto text-center max-w-4xl mx-auto pointer-events-none px-4">

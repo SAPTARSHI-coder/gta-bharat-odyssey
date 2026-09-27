@@ -211,12 +211,198 @@ function createPersonalizedPoster(
   });
 }
 
+export type ForensicStampId = 'interpol' | 'top-secret' | 'bounty' | 'lspd-evidence' | 'cyber-decal' | 'redacted';
+
+function applyStampToPoster(
+  baseImageUrl: string,
+  stampType: ForensicStampId
+): Promise<string> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || 1200;
+      canvas.height = img.naturalHeight || 1600;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        resolve(baseImageUrl);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.save();
+
+      if (stampType === 'interpol') {
+        // Red grunge rubber stamp, angled -12 deg at top right
+        ctx.translate(w * 0.76, h * 0.18);
+        ctx.rotate((-12 * Math.PI) / 180);
+
+        ctx.strokeStyle = 'rgba(235, 30, 30, 0.92)';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(-180, -50, 360, 100);
+
+        ctx.strokeStyle = 'rgba(235, 30, 30, 0.6)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-172, -42, 344, 84);
+
+        ctx.fillStyle = 'rgba(235, 30, 30, 0.95)';
+        ctx.font = 'bold 30px Impact, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.letterSpacing = '3px';
+        ctx.fillText('INTERPOL RED NOTICE', 0, -6);
+
+        ctx.font = 'bold 15px "Orbitron", monospace, sans-serif';
+        ctx.letterSpacing = '2px';
+        ctx.fillText('WANTED // EXTRADITION IMMEDIATE', 0, 24);
+      } else if (stampType === 'top-secret') {
+        // Stencil top secret box, angled 14 deg at top left
+        ctx.translate(w * 0.24, h * 0.16);
+        ctx.rotate((14 * Math.PI) / 180);
+
+        ctx.fillStyle = 'rgba(20, 0, 0, 0.8)';
+        ctx.fillRect(-175, -48, 350, 96);
+
+        ctx.strokeStyle = '#ff3333';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(-175, -48, 350, 96);
+
+        ctx.fillStyle = '#ff3333';
+        ctx.font = 'bold 28px Impact, monospace, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.letterSpacing = '3px';
+        ctx.fillText('TOP SECRET // CLASSIFIED', 0, -4);
+
+        ctx.font = 'bold 13px monospace, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.letterSpacing = '1px';
+        ctx.fillText('LEVEL 5 CLEARANCE · DESTROY ON SIGHT', 0, 22);
+      } else if (stampType === 'bounty') {
+        // Luxury gold wanted seal in bottom left
+        ctx.translate(w * 0.24, h * 0.78);
+        ctx.rotate((-8 * Math.PI) / 180);
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 90, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(10, 5, 0, 0.9)';
+        ctx.fill();
+        ctx.strokeStyle = '#ffd700';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 80, 0, Math.PI * 2);
+        ctx.strokeStyle = '#ff9900';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffd700';
+        ctx.font = 'bold 14px "Orbitron", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('★ DEAD OR ALIVE ★', 0, -38);
+
+        ctx.font = '900 32px Impact, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = '#ffd700';
+        ctx.shadowBlur = 15;
+        ctx.fillText('$1,000,000', 0, 2);
+
+        ctx.font = 'bold 15px monospace, sans-serif';
+        ctx.fillStyle = '#ff9900';
+        ctx.shadowBlur = 0;
+        ctx.fillText('REWARD BOUNTY', 0, 32);
+      } else if (stampType === 'lspd-evidence') {
+        // Police evidence stamp with barcode
+        ctx.translate(w * 0.76, h * 0.76);
+        ctx.rotate((6 * Math.PI) / 180);
+
+        ctx.fillStyle = 'rgba(5, 15, 35, 0.92)';
+        ctx.fillRect(-160, -55, 320, 110);
+        ctx.strokeStyle = '#00f5ff';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(-160, -55, 320, 110);
+
+        ctx.fillStyle = '#00f5ff';
+        ctx.font = 'bold 18px "Orbitron", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('LSPD EVIDENCE #9042-B', 0, -26);
+
+        // Barcode lines
+        ctx.fillStyle = '#ffffff';
+        const barStartX = -130;
+        const barW = [3, 1, 4, 2, 5, 1, 2, 4, 1, 3, 2, 5, 1, 3, 4, 2, 1, 5, 2, 3, 4, 1];
+        let currX = barStartX;
+        for (let b of barW) {
+          ctx.fillRect(currX, -14, b, 32);
+          currX += b + 4;
+        }
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px monospace';
+        ctx.fillText('CHAIN OF CUSTODY VERIFIED', 0, 36);
+      } else if (stampType === 'cyber-decal') {
+        // Neon glitch decal
+        ctx.translate(w * 0.5, h * 0.22);
+
+        ctx.fillStyle = 'rgba(15, 0, 30, 0.9)';
+        ctx.fillRect(-180, -35, 360, 70);
+        ctx.strokeStyle = '#b347ff';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(-180, -35, 360, 70);
+
+        ctx.shadowColor = '#00f5ff';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#00f5ff';
+        ctx.font = 'bold 24px "Orbitron", monospace, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('◈ CYBERPUNK 2077 // BHARAT ◈', 0, -4);
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ff007f';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText('QUANTUM GLITCH PROTOCOL · UNTRACEABLE', 0, 18);
+      } else if (stampType === 'redacted') {
+        // Sensor bar across upper middle
+        const barY = h * 0.36;
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(w * 0.15, barY - 26, w * 0.7, 52);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 20px monospace, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.letterSpacing = '4px';
+        ctx.fillText('[ REDACTED BY FEDERAL BUREAU ]', w / 2, barY + 7);
+      }
+
+      ctx.restore();
+      resolve(canvas.toDataURL('image/png'));
+    };
+    img.onerror = () => {
+      resolve(baseImageUrl);
+    };
+    img.src = baseImageUrl;
+  });
+}
+
+
+const FORENSIC_STAMPS: { id: ForensicStampId; name: string; icon: string; badge: string; color: string }[] = [
+  { id: 'interpol',      name: 'INTERPOL RED NOTICE', icon: '🚨', badge: 'EXTRADITION', color: '#ef4444' },
+  { id: 'top-secret',    name: 'TOP SECRET // CLASSIFIED', icon: '📂', badge: 'LVL-5', color: '#f87171' },
+  { id: 'bounty',        name: '$1M BOUNTY SEAL', icon: '💰', badge: 'DEAD / ALIVE', color: '#f59e0b' },
+  { id: 'lspd-evidence', name: 'LSPD FORENSIC EVIDENCE', icon: '🚔', badge: 'LAB #9042', color: '#38bdf8' },
+  { id: 'cyber-decal',   name: 'CYBERPUNK 2077 DECAL', icon: '⚡', badge: 'UNTRACEABLE', color: '#c084fc' },
+  { id: 'redacted',      name: 'FEDERAL SENSOR BAR', icon: '👁️', badge: 'REDACTED', color: '#e2e8f0' },
+];
+
 export function JourneyEditor() {
   const { character, goToScene, setFinalPoster, selectedTemplateId: gameSelectedTemplateId } = useGame();
   const editorRef = useRef<ImageEditorRef>(null);
   const [selectedTemplateId, setSelectedTemplateId] = useState(gameSelectedTemplateId || 'official-poster');
   const [activeImageUrl, setActiveImageUrl] = useState<string>('/assets/journey_poster_default.jpg');
   const [isRendering, setIsRendering] = useState(false);
+  const [stampFeedback, setStampFeedback] = useState<string | null>(null);
 
   // Sync if game context sets a new template (e.g. from 7 Wonders board)
   useEffect(() => {
@@ -238,6 +424,35 @@ export function JourneyEditor() {
       setActiveImageUrl(selected.path);
     }
   }, [selectedTemplateId, character]);
+
+  const handleApplyStamp = async (stampId: ForensicStampId, stampName: string) => {
+    sounds.playStamp();
+    setIsRendering(true);
+    try {
+      const stampedUrl = await applyStampToPoster(activeImageUrl, stampId);
+      setActiveImageUrl(stampedUrl);
+      setStampFeedback(`✓ STAMPED: ${stampName} burned onto evidence file!`);
+      setTimeout(() => setStampFeedback(null), 4000);
+    } finally {
+      setIsRendering(false);
+    }
+  };
+
+  const handleResetPoster = () => {
+    sounds.playClick();
+    const selected = TEMPLATES.find(t => t.id === selectedTemplateId) || TEMPLATES[0];
+    if (selected.id === 'official-poster') {
+      setIsRendering(true);
+      createPersonalizedPoster(character, selected.path).then((url) => {
+        setActiveImageUrl(url);
+        setIsRendering(false);
+      });
+    } else {
+      setActiveImageUrl(selected.path);
+    }
+    setStampFeedback('↺ Base artwork restored.');
+    setTimeout(() => setStampFeedback(null), 3000);
+  };
 
   const handleSave = useCallback(({ dataUrl }: { dataUrl: string; blob: Blob }) => {
     sounds.playCameraShutter();
@@ -313,6 +528,57 @@ export function JourneyEditor() {
             );
           })}
         </div>
+      </div>
+
+      {/* Forensic Stamp & Decal Arsenal */}
+      <div className="relative z-10 max-w-5xl mx-auto w-full mb-3 p-3 rounded-xl bg-black/75 border border-purple-500/30 backdrop-blur-md shadow-lg">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div className="flex items-center gap-2">
+            <span className="font-game text-xs font-bold text-amber-400 tracking-wider">
+              ★ FORENSIC STAMP & DECAL ARSENAL:
+            </span>
+            <span className="text-[11px] font-game text-white/50 hidden md:inline">
+              Click any stamp to burn it into the canvas, then fine-tune with the Unlayer toolbar!
+            </span>
+          </div>
+
+          <button
+            onClick={handleResetPoster}
+            className="text-[11px] font-game text-white/50 hover:text-white px-2.5 py-0.5 rounded border border-white/10 hover:border-white/30 cursor-pointer transition-colors"
+          >
+            ↺ RESTORE CLEAN ART
+          </button>
+        </div>
+
+        {/* Stamp Buttons */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          {FORENSIC_STAMPS.map((st) => (
+            <button
+              key={st.id}
+              onClick={() => handleApplyStamp(st.id, st.name)}
+              className="px-3 py-1.5 rounded-lg font-game text-xs transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 bg-neutral-900/90 hover:bg-neutral-800 border border-white/15 hover:border-white/40 text-white hover:scale-105 active:scale-95 shadow-md"
+              style={{ borderLeftColor: st.color, borderLeftWidth: '3px' }}
+            >
+              <span>{st.icon}</span>
+              <span className="font-bold">{st.name}</span>
+              <span className="text-[9px] px-1 py-0.5 rounded bg-white/10 text-white/70">
+                {st.badge}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* Dynamic Stamp Toast / Status */}
+        {stampFeedback && (
+          <motion.div
+            initial={{ opacity: 0, y: -5 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-2 text-xs font-game text-emerald-400 font-bold flex items-center gap-2 bg-emerald-950/40 border border-emerald-500/30 px-3 py-1 rounded"
+          >
+            <span>⚡</span>
+            <span>{stampFeedback}</span>
+          </motion.div>
+        )}
       </div>
 
       {/* Main Unlayer Image Editor Viewport */}

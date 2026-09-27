@@ -30,10 +30,14 @@ export interface Character {
   image?: string;
 }
 
+export type ScreenFilterMode = 'cinematic' | 'cctv' | 'vhs' | 'neon';
+
 export interface GameState {
   currentScene: Scene;
   character: Character | null;
   finalPosterDataUrl: string | null;
   journeyStartTime: number | null;
   selectedTemplateId?: string;
+  screenFilter?: ScreenFilterMode;
 }
+
