@@ -3,7 +3,7 @@
 # 🌴 LOS SANTOS → BHARAT 🇮🇳
 ### *"Same Dreams. A Different Map."*
 
-[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-gta--bharat--odyssey.vercel.app-00f5ff?style=for-the-badge&logo=vercel)](https://gta-bharat-odyssey-uu7w.vercel.app)
+[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-gta--bharat--odyssey.coldempire.de-00f5ff?style=for-the-badge&logo=vercel)](https://gta-bharat-odyssey.coldempire.de)
 [![GitHub Repo](https://img.shields.io/badge/GITHUB-SAPTARSHI--coder%2Fgta--bharat--odyssey-181717?style=for-the-badge&logo=github)](https://github.com/SAPTARSHI-coder/gta-bharat-odyssey)
 [![Built With React Image Editor](https://img.shields.io/badge/Built%20With-React%20Image%20Editor-b347ff?style=for-the-badge&logo=react)](https://github.com/unlayer/react-image-editor)
 [![Unlayer Challenge](https://img.shields.io/badge/%23BuiltWithImageEditor-Challenge%20Entry-ff6b35?style=for-the-badge)](https://www.linkedin.com/posts/builtwithimageeditor-ugcPost-7501266289240240128-5qRa/)
@@ -11,13 +11,13 @@
 
 <br/>
 
-<a href="https://gta-bharat-odyssey-uu7w.vercel.app">
+<a href="https://gta-bharat-odyssey.coldempire.de">
   <img src="./showcase_hero.png" alt="Los Santos to Bharat — GTA Style Unlayer Challenge Edition" width="100%" />
 </a>
 
 <br/>
 
-### 🎮 **[LAUNCH LIVE PRODUCTION DEMO →](https://gta-bharat-odyssey-uu7w.vercel.app)**
+### 🎮 **[LAUNCH LIVE PRODUCTION DEMO →](https://gta-bharat-odyssey.coldempire.de)**
 *Optimized for Desktop, Laptop (1080p/1440p/4K), and Tablet/Mobile*
 
 </div>
@@ -219,7 +219,7 @@ npm run preview
 | **Prize Pool** | $1,000 ($500 1st Prize · $300 2nd Prize · $200 3rd Prize) |
 | **Official Hashtag** | `#BuiltWithImageEditor` |
 | **Organizer** | [Unlayer](https://unlayer.com/) (YC W22) |
-| **Live App URL** | [https://gta-bharat-odyssey-uu7w.vercel.app](https://gta-bharat-odyssey-uu7w.vercel.app) |
+| **Live App URL** | [https://gta-bharat-odyssey.coldempire.de](https://gta-bharat-odyssey.coldempire.de) |
 | **GitHub Repository** | [https://github.com/SAPTARSHI-coder/gta-bharat-odyssey](https://github.com/SAPTARSHI-coder/gta-bharat-odyssey) |
 | **Author** | Saptarshi Sadhu |
 
